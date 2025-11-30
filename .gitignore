@@ -1,0 +1,30 @@
+# Environment variables
+.env
+backend/.env
+
+# Dependency directories
+node_modules/
+backend/node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Docker
+.docker/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.sql.backup
+db_data/

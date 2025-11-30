@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจองโรงแรมและพูลวิลล่าพัทยา 🏖️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-height: 400px;
+        }
+
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .hotel-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .hotel-info {
+            padding: 20px;
+        }
+
+        .hotel-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .hotel-type {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .hotel-type.pool_villa {
+            background: #f093fb;
+        }
+
+        .hotel-location {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .hotel-description {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .hotel-price {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .price-unit {
+            font-size: 0.5em;
+            color: #999;
+        }
+
+        .hotel-details {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            color: #999;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .btn-book {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-book:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .bookings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .bookings-table th,
+        .bookings-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .bookings-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .bookings-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .hotels-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏖️ ระบบจองโรงแรมและพูลวิลล่าพัทยา</h1>
+            <p class="subtitle">จองที่พักในฝันของคุณได้ง่ายๆ ด้วยระบบออนไลน์</p>
+        </header>
+
+        <div class="stats" id="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalHotels">-</div>
+                <div class="stat-label">ที่พักทั้งหมด</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalBookings">-</div>
+                <div class="stat-label">การจองทั้งหมด</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalRevenue">-</div>
+                <div class="stat-label">รายได้รวม (บาท)</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('hotels')">🏨 ที่พักทั้งหมด</button>
+            <button class="tab" onclick="showTab('bookings')">📋 รายการจอง</button>
+        </div>
+
+        <div class="content">
+            <div id="hotels-content">
+                <div class="loading">กำลังโหลดข้อมูล...</div>
+            </div>
+            <div id="bookings-content" class="hidden">
+                <div class="loading">กำลังโหลดข้อมูล...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">จองที่พัก</div>
+            <div id="bookingMessage"></div>
+            <form id="bookingForm">
+                <input type="hidden" id="hotelId">
+                
+                <div class="form-group">
+                    <label class="form-label">ชื่อที่พัก</label>
+                    <input type="text" id="hotelName" class="form-input" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ชื่อผู้จอง *</label>
+                    <input type="text" id="customerName" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">อีเมล *</label>
+                    <input type="email" id="customerEmail" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">เบอร์โทรศัพท์</label>
+                    <input type="tel" id="customerPhone" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">วันเช็คอิน *</label>
+                    <input type="date" id="checkIn" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">วันเช็คเอาท์ *</label>
+                    <input type="date" id="checkOut" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">จำนวนผู้เข้าพัก *</label>
+                    <input type="number" id="guests" class="form-input" min="1" required>
+                    <small id="maxGuestsInfo"></small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">ราคารวม</label>
+                    <input type="number" id="totalPrice" class="form-input" readonly>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">ยืนยันการจอง</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">ยกเลิก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api';
+        let currentHotel = null;
+
+        // Load statistics
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_URL}/stats`);
+                const result = await response.json();
+                if (result.success) {
+                    document.getElementById('totalHotels').textContent = result.data.totalHotels;
+                    document.getElementById('totalBookings').textContent = result.data.totalBookings;
+                    document.getElementById('totalRevenue').textContent = result.data.totalRevenue.toLocaleString('th-TH');
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Load hotels
+        async function loadHotels() {
+            try {
+                const response = await fetch(`${API_URL}/hotels`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    const hotelsHTML = result.data.map(hotel => `
+                        <div class="hotel-card">
+                            <img src="${hotel.image_url}" alt="${hotel.name}" class="hotel-image">
+                            <div class="hotel-info">
+                                <div class="hotel-name">${hotel.name}</div>
+                                <span class="hotel-type ${hotel.type}">${hotel.type === 'hotel' ? 'โรงแรม' : 'พูลวิลล่า'}</span>
+                                <div class="hotel-location">📍 ${hotel.location}</div>
+                                <div class="hotel-description">${hotel.description}</div>
+                                
+                                <div class="hotel-details">
+                                    <div class="detail-item">
+                                        <div class="detail-label">ผู้เข้าพัก</div>
+                                        <div class="detail-value">สูงสุด ${hotel.max_guests} คน</div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-label">คะแนน</div>
+                                        <div class="detail-value">⭐ ${hotel.rating}</div>
+                                    </div>
+                                </div>
+
+                                <div class="hotel-price">
+                                    ฿${hotel.price_per_night.toLocaleString('th-TH')}
+                                    <span class="price-unit">/ คืน</span>
+                                </div>
+                                
+                                <button class="btn-book" onclick="openBookingModal(${hotel.id}, '${hotel.name}', ${hotel.price_per_night}, ${hotel.max_guests})">
+                                    จองเลย
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    document.getElementById('hotels-content').innerHTML = hotelsHTML;
+                } else {
+                    document.getElementById('hotels-content').innerHTML = '<div class="error">ไม่สามารถโหลดข้อมูลที่พักได้</div>';
+                }
+            } catch (error) {
+                console.error('Error loading hotels:', error);
+                document.getElementById('hotels-content').innerHTML = '<div class="error">เกิดข้อผิดพลาดในการเชื่อมต่อกับเซิร์ฟเวอร์</div>';
+            }
+        }
+
+        // Load bookings
+        async function loadBookings() {
+            try {
+                const response = await fetch(`${API_URL}/bookings`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    if (result.data.length === 0) {
+                        document.getElementById('bookings-content').innerHTML = '<div class="loading">ยังไม่มีรายการจอง</div>';
+                        return;
+                    }
+
+                    const bookingsHTML = `
+                        <table class="bookings-table">
+                            <thead>
+                                <tr>
+                                    <th>รหัส</th>
+                                    <th>ชื่อที่พัก</th>
+                                    <th>ผู้จอง</th>
+                                    <th>เช็คอิน</th>
+                                    <th>เช็คเอาท์</th>
+                                    <th>จำนวนคน</th>
+                                    <th>ราคา</th>
+                                    <th>สถานะ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${result.data.map(booking => `
+                                    <tr>
+                                        <td>#${booking.id}</td>
+                                        <td>${booking.hotel_name}</td>
+                                        <td>${booking.customer_name}</td>
+                                        <td>${new Date(booking.check_in).toLocaleDateString('th-TH')}</td>
+                                        <td>${new Date(booking.check_out).toLocaleDateString('th-TH')}</td>
+                                        <td>${booking.guests} คน</td>
+                                        <td>฿${booking.total_price.toLocaleString('th-TH')}</td>
+                                        <td><span class="status-badge status-${booking.status}">${getStatusText(booking.status)}</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    
+                    document.getElementById('bookings-content').innerHTML = bookingsHTML;
+                } else {
+                    document.getElementById('bookings-content').innerHTML = '<div class="error">ไม่สามารถโหลดรายการจองได้</div>';
+                }
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+                document.getElementById('bookings-content').innerHTML = '<div class="error">เกิดข้อผิดพลาดในการเชื่อมต่อกับเซิร์ฟเวอร์</div>';
+            }
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'confirmed': 'ยืนยันแล้ว',
+                'pending': 'รอยืนยัน',
+                'cancelled': 'ยกเลิก'
+            };
+            return statusMap[status] || status;
+        }
+
+        // Tab switching
+        function showTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Show/hide content
+            if (tabName === 'hotels') {
+                document.getElementById('hotels-content').classList.remove('hidden');
+                document.getElementById('bookings-content').classList.add('hidden');
+            } else {
+                document.getElementById('hotels-content').classList.add('hidden');
+                document.getElementById('bookings-content').classList.remove('hidden');
+                loadBookings();
+            }
+        }
+
+        // Open booking modal
+        function openBookingModal(hotelId, hotelName, pricePerNight, maxGuests) {
+            currentHotel = { id: hotelId, name: hotelName, pricePerNight, maxGuests };
+            
+            document.getElementById('hotelId').value = hotelId;
+            document.getElementById('hotelName').value = hotelName;
+            document.getElementById('maxGuestsInfo').textContent = `สูงสุด ${maxGuests} คน`;
+            document.getElementById('guests').max = maxGuests;
+            document.getElementById('bookingMessage').innerHTML = '';
+            
+            // Set minimum dates
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkIn').min = today;
+            document.getElementById('checkOut').min = today;
+            
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.getElementById('bookingForm').reset();
+        }
+
+        // Calculate total price
+        function calculatePrice() {
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            
+            if (checkIn && checkOut && currentHotel) {
+                const nights = Math.ceil((new Date(checkOut) - new Date(checkIn)) / (1000 * 60 * 60 * 24));
+                if (nights > 0) {
+                    const total = nights * currentHotel.pricePerNight;
+                    document.getElementById('totalPrice').value = total;
+                }
+            }
+        }
+
+        // Handle booking form submission
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const guests = parseInt(document.getElementById('guests').value);
+            if (guests > currentHotel.maxGuests) {
+                document.getElementById('bookingMessage').innerHTML = `<div class="error">จำนวนผู้เข้าพักเกินกำหนด (สูงสุด ${currentHotel.maxGuests} คน)</div>`;
+                return;
+            }
+
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            const nights = Math.ceil((new Date(checkOut) - new Date(checkIn)) / (1000 * 60 * 60 * 24));
+            
+            if (nights <= 0) {
+                document.getElementById('bookingMessage').innerHTML = '<div class="error">กรุณาเลือกวันที่ถูกต้อง</div>';
+                return;
+            }
+
+            const bookingData = {
+                hotel_id: document.getElementById('hotelId').value,
+                customer_name: document.getElementById('customerName').value,
+                customer_email: document.getElementById('customerEmail').value,
+                customer_phone: document.getElementById('customerPhone').value,
+                check_in: checkIn,
+                check_out: checkOut,
+                guests: guests,
+                total_price: document.getElementById('totalPrice').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/bookings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bookingData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('bookingMessage').innerHTML = '<div class="success">✅ จองสำเร็จ! ขอบคุณที่ใช้บริการ</div>';
+                    setTimeout(() => {
+                        closeModal();
+                        loadStats();
+                    }, 2000);
+                } else {
+                    document.getElementById('bookingMessage').innerHTML = `<div class="error">❌ ${result.error}</div>`;
+                }
+            } catch (error) {
+                console.error('Error creating booking:', error);
+                document.getElementById('bookingMessage').innerHTML = '<div class="error">❌ เกิดข้อผิดพลาดในการจอง</div>';
+            }
+        });
+
+        // Event listeners for price calculation
+        document.getElementById('checkIn').addEventListener('change', calculatePrice);
+        document.getElementById('checkOut').addEventListener('change', calculatePrice);
+
+        // Initialize
+        window.addEventListener('load', () => {
+            loadStats();
+            loadHotels();
+        });
+    </script>
+</body>
+</html>
